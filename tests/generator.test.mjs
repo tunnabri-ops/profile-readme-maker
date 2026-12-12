@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildReadme, skillBadge, socialBadge, typingBanner, statsCards, escapeMarkdown,
+  BADGE_STYLES, PRESETS, THEMES,
 } from '../generator.js';
 
 test('escapes markdown control characters', () => {
@@ -83,4 +84,74 @@ test('buildReadme omits empty sections', () => {
 test('buildReadme escapes user text in headings', () => {
   const md = buildReadme({ name: 'A *star*', showStats: false, showStreak: false });
   assert.match(md, /# Hi, I'm A \\\*star\\\*/);
+});
+
+test('badge style applies to skill and social badges', () => {
+  for (const style of BADGE_STYLES) {
+    assert.match(skillBadge('Python', style), new RegExp(`style=${style}&`));
+    assert.match(socialBadge('github', 'octocat', style), new RegExp(`style=${style}&`));
+  }
+  // Unknown or missing style falls back to the original look.
+  assert.match(skillBadge('Python', 'rounded'), /style=for-the-badge&/);
+  assert.match(socialBadge('github', 'octocat'), /style=for-the-badge&/);
+});
+
+test('buildReadme passes the badge style through', () => {
+  const md = buildReadme({
+    name: 'Jane',
+    skills: ['Python'],
+    socials: { github: 'janedoe' },
+    badgeStyle: 'flat-square',
+    showStats: false,
+    showStreak: false,
+  });
+  assert.equal(md.match(/style=flat-square&/g).length, 2);
+  assert.doesNotMatch(md, /for-the-badge/);
+});
+
+test('minimal preset drops banner, stats and section headings', () => {
+  const md = buildReadme({
+    name: 'Jane Doe',
+    about: 'I write code.',
+    username: 'janedoe',
+    typingText: 'Hello world',
+    skills: ['Python'],
+    socials: { github: 'janedoe' },
+    preset: 'minimal',
+    showStats: true,
+    showStreak: true,
+    showVisitors: true,
+  });
+  assert.match(md, /^# Hi, I'm Jane Doe/);
+  assert.match(md, /badge\/Python-/);
+  assert.doesNotMatch(md, /readme-typing-svg/);
+  assert.doesNotMatch(md, /github-readme-stats/);
+  assert.doesNotMatch(md, /^## /m);
+});
+
+test('colorful preset centers the whole document', () => {
+  const md = buildReadme({
+    name: 'Jane Doe',
+    skills: ['Python'],
+    preset: 'colorful',
+    showStats: false,
+    showStreak: false,
+  });
+  assert.ok(md.startsWith('<div align="center">\n\n# Hi, I\'m Jane Doe'));
+  assert.ok(md.endsWith('</div>\n'));
+  assert.match(md, /## Skills/);
+});
+
+test('unknown preset behaves like detailed', () => {
+  const base = { name: 'Jane', skills: ['Python'], showStats: false, showStreak: false };
+  assert.equal(buildReadme({ ...base, preset: 'fancy' }), buildReadme(base));
+  assert.deepEqual(PRESETS, ['detailed', 'minimal', 'colorful']);
+});
+
+test('theme list covers the newer stats themes', () => {
+  assert.ok(THEMES.length >= 50);
+  for (const theme of ['catppuccin_mocha', 'rose_pine', 'github_dark', 'nord', 'neon']) {
+    assert.ok(THEMES.includes(theme), theme);
+    assert.match(statsCards('octocat', theme, { stats: true, streak: false })[0], new RegExp(`theme=${theme}`));
+  }
 });
