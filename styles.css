@@ -112,4 +112,25 @@ input[type="text"], input:not([type]), textarea, select {
 
 .status { color: var(--muted); font-size: 13px; min-height: 18px; }
 
+.guide {
+  max-width: 1140px;
+  width: calc(100% - 40px);
+  margin: 0 auto 20px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  line-height: 1.6;
+}
+.guide h2 { margin-top: 0; font-size: 20px; }
+.guide ol { padding-left: 22px; }
+.guide li { margin-bottom: 8px; }
+.guide code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
 footer { max-width: 1180px; margin: 0 auto; padding: 0 20px 28px; color: var(--muted); font-size: 13px; }

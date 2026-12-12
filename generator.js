@@ -49,7 +49,29 @@ export const SKILLS = [
   { name: 'VS Code', logo: 'visualstudiocode', color: '007ACC' },
 ];
 
-export const THEMES = ['default', 'dark', 'radical', 'merko', 'gruvbox', 'tokyonight', 'onedark', 'cobalt', 'synthwave', 'highcontrast', 'dracula'];
+// Theme names accepted by github-readme-stats (the streak card service
+// shares most of them; an unknown one there just falls back to its default).
+export const THEMES = [
+  'default', 'dark', 'radical', 'merko', 'gruvbox', 'tokyonight', 'onedark',
+  'cobalt', 'synthwave', 'highcontrast', 'dracula', 'algolia', 'bear',
+  'darcula', 'nord', 'gotham', 'material-palenight', 'graywhite',
+  'ayu-mirage', 'midnight-purple', 'omni', 'react', 'jolly', 'yeblu',
+  'blueberry', 'slateorange', 'outrun', 'ocean_dark', 'city_lights',
+  'github_dark', 'github_dark_dimmed', 'aura_dark', 'panda', 'cobalt2',
+  'rose_pine', 'catppuccin_latte', 'catppuccin_mocha', 'date_night', 'neon',
+  'blue_navy', 'calm_pink', 'solarized-dark', 'solarized-light',
+  'great-gatsby', 'chartreuse-dark', 'vision-friendly-dark', 'flag-india',
+  'maroongold', 'kacho_ga', 'discord_old_blurple', 'noctis_minimus',
+  'swift', 'aura', 'apprentice', 'moltack', 'rose', 'holi',
+  'ambient_gradient', 'one_dark_pro',
+];
+
+// Badge shapes offered by shields.io.
+export const BADGE_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
+
+// Layout presets: detailed is the full README, minimal drops the banner,
+// stats cards and section headings, colorful centers everything.
+export const PRESETS = ['detailed', 'minimal', 'colorful'];
 
 const SOCIALS = [
   { key: 'github', label: 'GitHub', logo: 'github', color: '181717', url: (v) => `https://github.com/${v}` },
@@ -69,25 +91,26 @@ export function escapeMarkdown(text) {
     .replace(/^(\s*)#/, '$1\\#');
 }
 
-function badge(label, color, logo, logoColor = 'white') {
+function badge(label, color, logo, logoColor = 'white', style = 'for-the-badge') {
   const path = `${encodeURIComponent(label)}-${color}`;
-  const query = `style=for-the-badge&logo=${logo}&logoColor=${logoColor}`;
+  const shape = BADGE_STYLES.includes(style) ? style : 'for-the-badge';
+  const query = `style=${shape}&logo=${logo}&logoColor=${logoColor}`;
   return `https://img.shields.io/badge/${path}?${query}`;
 }
 
-export function skillBadge(skill) {
+export function skillBadge(skill, style) {
   const found = SKILLS.find((s) => s.name === skill);
   if (!found) return null;
   const logoColor = found.text === 'black' ? 'black' : 'white';
-  return `![${found.name}](${badge(found.name, found.color, found.logo, logoColor)})`;
+  return `![${found.name}](${badge(found.name, found.color, found.logo, logoColor, style)})`;
 }
 
-export function socialBadge(key, value) {
+export function socialBadge(key, value, style) {
   const social = SOCIALS.find((s) => s.key === key);
   if (!social || !value) return null;
   const clean = String(value).trim().replace(/^@/, '');
   if (!clean) return null;
-  return `[![${social.label}](${badge(social.label, social.color, social.logo)})](${social.url(clean)})`;
+  return `[![${social.label}](${badge(social.label, social.color, social.logo, 'white', style)})](${social.url(clean)})`;
 }
 
 export function typingBanner(text) {
@@ -123,37 +146,52 @@ export function buildReadme(state) {
   const name = String(state.name ?? '').trim();
   const tagline = String(state.tagline ?? '').trim();
   const about = String(state.about ?? '').trim();
+  const preset = PRESETS.includes(state.preset) ? state.preset : 'detailed';
+  const minimal = preset === 'minimal';
 
   if (name) parts.push(`# Hi, I'm ${escapeMarkdown(name)}`);
   if (tagline) parts.push(`### ${escapeMarkdown(tagline)}`);
 
-  const banner = typingBanner(state.typingText);
-  if (banner) parts.push(banner);
+  if (!minimal) {
+    const banner = typingBanner(state.typingText);
+    if (banner) parts.push(banner);
+  }
 
   if (about) parts.push(escapeMarkdown(about));
 
-  const skills = (state.skills ?? []).map(skillBadge).filter(Boolean);
+  const skills = (state.skills ?? [])
+    .map((skill) => skillBadge(skill, state.badgeStyle))
+    .filter(Boolean);
   if (skills.length) {
-    parts.push('## Skills');
+    if (!minimal) parts.push('## Skills');
     parts.push(skills.join(' '));
   }
 
   const socials = SOCIALS
-    .map((s) => socialBadge(s.key, state.socials?.[s.key]))
+    .map((s) => socialBadge(s.key, state.socials?.[s.key], state.badgeStyle))
     .filter(Boolean);
   if (socials.length) {
-    parts.push('## Connect with me');
+    if (!minimal) parts.push('## Connect with me');
     parts.push(socials.join(' '));
   }
 
-  const cards = statsCards(state.username, state.theme, {
-    stats: state.showStats !== false,
-    streak: state.showStreak !== false,
-    visitors: state.showVisitors === true,
-  });
-  if (cards.length) {
-    parts.push('## GitHub stats');
-    parts.push(cards.join('\n\n'));
+  if (!minimal) {
+    const cards = statsCards(state.username, state.theme, {
+      stats: state.showStats !== false,
+      streak: state.showStreak !== false,
+      visitors: state.showVisitors === true,
+    });
+    if (cards.length) {
+      parts.push('## GitHub stats');
+      parts.push(cards.join('\n\n'));
+    }
+  }
+
+  if (preset === 'colorful' && parts.length) {
+    // GitHub renders the markdown inside as long as blank lines separate
+    // it from the div tags, which the join below provides.
+    parts.unshift('<div align="center">');
+    parts.push('</div>');
   }
 
   return parts.join('\n\n') + '\n';

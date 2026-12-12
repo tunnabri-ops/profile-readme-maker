@@ -43,6 +43,8 @@ function readState() {
     typingText: data.get('typingText') ?? '',
     skills: [...selectedSkills],
     socials,
+    preset: data.get('preset') ?? 'detailed',
+    badgeStyle: data.get('badgeStyle') ?? 'for-the-badge',
     theme: data.get('theme') ?? 'default',
     showStats: data.get('showStats') === 'on',
     showStreak: data.get('showStreak') === 'on',
@@ -57,7 +59,9 @@ function renderPreview(markdown) {
   for (const block of markdown.trim().split(/\n\n+/)) {
     const line = block.trim();
     if (!line) continue;
-    if (line.startsWith('# ')) html.push(`<h1>${inline(line.slice(2))}</h1>`);
+    if (line === '<div align="center">') html.push('<div style="text-align:center">');
+    else if (line === '</div>') html.push('</div>');
+    else if (line.startsWith('# ')) html.push(`<h1>${inline(line.slice(2))}</h1>`);
     else if (line.startsWith('## ')) html.push(`<h2>${inline(line.slice(3))}</h2>`);
     else if (line.startsWith('### ')) html.push(`<h3>${inline(line.slice(4))}</h3>`);
     else html.push(`<p>${line.split('\n').map(inline).join('<br>')}</p>`);
@@ -82,8 +86,13 @@ function escapeHtml(text) {
 
 let currentMarkdown = '';
 
+const guideRepoEl = document.getElementById('guide-repo');
+
 function update() {
-  currentMarkdown = buildReadme(readState());
+  const state = readState();
+  const username = String(state.username).trim().replace(/^@/, '');
+  guideRepoEl.textContent = username ? `${username}/${username}` : 'janedoe/janedoe';
+  currentMarkdown = buildReadme(state);
   markdownEl.textContent = currentMarkdown;
   previewEl.innerHTML = currentMarkdown.trim()
     ? renderPreview(currentMarkdown)
