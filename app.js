@@ -11,10 +11,13 @@ for (const skill of SKILLS) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = skill.name;
+  button.setAttribute('aria-pressed', 'false');
   button.addEventListener('click', () => {
     if (selectedSkills.has(skill.name)) selectedSkills.delete(skill.name);
     else selectedSkills.add(skill.name);
-    button.classList.toggle('on');
+    const on = selectedSkills.has(skill.name);
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', String(on));
     update();
   });
   skillsEl.appendChild(button);
@@ -87,9 +90,13 @@ function escapeHtml(text) {
 let currentMarkdown = '';
 
 const guideRepoEl = document.getElementById('guide-repo');
+const skillCountEl = document.getElementById('skill-count');
 
 function update() {
   const state = readState();
+  skillCountEl.textContent = selectedSkills.size
+    ? `${selectedSkills.size} selected`
+    : 'pick the ones you use';
   const username = String(state.username).trim().replace(/^@/, '');
   guideRepoEl.textContent = username ? `${username}/${username}` : 'janedoe/janedoe';
   currentMarkdown = buildReadme(state);
@@ -110,6 +117,8 @@ function showTab(which) {
   markdownEl.hidden = preview;
   tabPreview.classList.toggle('active', preview);
   tabMarkdown.classList.toggle('active', !preview);
+  tabPreview.setAttribute('aria-selected', String(preview));
+  tabMarkdown.setAttribute('aria-selected', String(!preview));
 }
 tabPreview.addEventListener('click', () => showTab('preview'));
 tabMarkdown.addEventListener('click', () => showTab('markdown'));

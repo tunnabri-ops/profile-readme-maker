@@ -3,23 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profile README Maker — GitHub profile generator</title>
-<meta name="description" content="Fill a short form and get a ready-to-paste GitHub profile README with skill badges, social links, stats cards and a typing banner.">
+<title>Profile README Maker — GitHub profile README generator</title>
+<meta name="description" content="Generate a GitHub profile README from a short form: skill badges, social links, stats cards and a typing banner, with a live preview. Free, no sign-up, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profile README Maker">
+<meta property="og:description" content="Fill a short form, preview it live, and copy a ready-to-paste GitHub profile README.">
+<meta property="og:url" content="https://tunnabri-ops.github.io/profile-readme-maker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171a1f'/%3E%3Ctext x='14' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%233fb950'%3E%23%3C/text%3E%3Crect x='38' y='38' width='14' height='5' fill='%23f4f4f1'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>Profile README Maker</h1>
-  <p>Fill the form, preview it live, then copy the markdown into a repo named after your GitHub username.</p>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="Profile README Maker home">
+      <span class="brand-mark" aria-hidden="true">#<i></i></span>
+      <span class="brand-name">Profile README Maker</span>
+    </a>
+    <nav class="topbar-nav">
+      <a href="#guide">Setup guide</a>
+      <a href="https://github.com/tunnabri-ops/profile-readme-maker" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<div class="wrap intro">
+  <div class="intro-text">
+    <h1>Your GitHub profile,<br>written properly.</h1>
+    <p>Fill in the form, watch the preview, then copy the markdown into a repository named after your username. That is the whole process.</p>
+  </div>
+  <dl class="intro-facts">
+    <div><dt>45</dt><dd>skill badges</dd></div>
+    <div><dt>59</dt><dd>stats card themes</dd></div>
+    <div><dt>0</dt><dd>sign-ups or uploads</dd></div>
+  </dl>
+</div>
+
+<main class="wrap layout">
   <form id="form" autocomplete="off">
     <fieldset>
-      <legend>About you</legend>
+      <legend><span class="step">01</span> About you</legend>
       <label>Name <input name="name" placeholder="Jane Doe"></label>
-      <label>GitHub username <input name="username" placeholder="janedoe"></label>
-      <label>Tagline <input name="tagline" placeholder="Building for the web"></label>
+      <div class="row">
+        <label>GitHub username <input name="username" placeholder="janedoe" spellcheck="false"></label>
+        <label>Tagline <input name="tagline" placeholder="Building for the web"></label>
+      </div>
       <label>About <textarea name="about" rows="3" placeholder="A sentence or two about what you do."></textarea></label>
       <label>Typing banner lines <span class="hint">one per line, optional</span>
         <textarea name="typingText" rows="2" placeholder="Full-stack developer&#10;Open source lover"></textarea>
@@ -27,43 +56,47 @@
     </fieldset>
 
     <fieldset>
-      <legend>Skills</legend>
+      <legend><span class="step">02</span> Skills <span class="hint" id="skill-count"></span></legend>
       <div id="skills" class="skills"></div>
     </fieldset>
 
     <fieldset>
-      <legend>Social links</legend>
-      <label>GitHub <input name="social-github" placeholder="username"></label>
-      <label>X <input name="social-x" placeholder="username"></label>
-      <label>LinkedIn <input name="social-linkedin" placeholder="username or full URL"></label>
-      <label>Dev.to <input name="social-devto" placeholder="username"></label>
-      <label>Website <input name="social-website" placeholder="example.com"></label>
-      <label>Email <input name="social-email" placeholder="you@example.com"></label>
+      <legend><span class="step">03</span> Social links</legend>
+      <div class="row">
+        <label>GitHub <input name="social-github" placeholder="username" spellcheck="false"></label>
+        <label>X <input name="social-x" placeholder="username" spellcheck="false"></label>
+        <label>LinkedIn <input name="social-linkedin" placeholder="username or full URL" spellcheck="false"></label>
+        <label>Dev.to <input name="social-devto" placeholder="username" spellcheck="false"></label>
+        <label>Website <input name="social-website" placeholder="example.com" spellcheck="false"></label>
+        <label>Email <input name="social-email" placeholder="you@example.com" spellcheck="false"></label>
+      </div>
     </fieldset>
 
     <fieldset>
-      <legend>Appearance</legend>
-      <label>Layout preset
-        <select name="preset">
-          <option value="detailed" selected>Detailed — headings, banner and stats</option>
-          <option value="minimal">Minimal — just text and badges</option>
-          <option value="colorful">Colorful — everything centered</option>
-        </select>
-      </label>
-      <label>Badge style
-        <select name="badgeStyle">
-          <option value="for-the-badge" selected>for-the-badge (big)</option>
-          <option value="flat">flat</option>
-          <option value="flat-square">flat-square</option>
-          <option value="plastic">plastic</option>
-          <option value="social">social</option>
-        </select>
-      </label>
+      <legend><span class="step">04</span> Appearance</legend>
+      <div class="row">
+        <label>Layout preset
+          <select name="preset">
+            <option value="detailed" selected>Detailed — headings, banner and stats</option>
+            <option value="minimal">Minimal — just text and badges</option>
+            <option value="colorful">Colorful — everything centered</option>
+          </select>
+        </label>
+        <label>Badge style
+          <select name="badgeStyle">
+            <option value="for-the-badge" selected>for-the-badge (big)</option>
+            <option value="flat">flat</option>
+            <option value="flat-square">flat-square</option>
+            <option value="plastic">plastic</option>
+            <option value="social">social</option>
+          </select>
+        </label>
+      </div>
       <p class="hint">Badge style applies to the skill and social badges. The minimal preset hides the typing banner and stats cards.</p>
     </fieldset>
 
     <fieldset>
-      <legend>Stats cards</legend>
+      <legend><span class="step">05</span> Stats cards</legend>
       <label class="check"><input type="checkbox" name="showStats" checked> GitHub stats + top languages</label>
       <label class="check"><input type="checkbox" name="showStreak" checked> Contribution streak</label>
       <label class="check"><input type="checkbox" name="showVisitors"> Profile views counter</label>
@@ -74,37 +107,46 @@
     </fieldset>
   </form>
 
-  <section class="output">
-    <div class="tabs">
-      <button type="button" id="tab-preview" class="active">Preview</button>
-      <button type="button" id="tab-markdown">Markdown</button>
-      <span class="spacer"></span>
-      <button type="button" id="copy">Copy markdown</button>
-      <button type="button" id="download">Download README.md</button>
+  <section class="output" aria-label="Generated README">
+    <div class="output-bar">
+      <span class="filename">README.md</span>
+      <div class="tabs" role="tablist" aria-label="Output view">
+        <button type="button" id="tab-preview" class="active" role="tab" aria-selected="true">Preview</button>
+        <button type="button" id="tab-markdown" role="tab" aria-selected="false">Markdown</button>
+      </div>
     </div>
     <div id="preview" class="preview"></div>
     <pre id="markdown" class="markdown" hidden></pre>
+    <div class="output-actions">
+      <button type="button" id="copy" class="primary">Copy markdown</button>
+      <button type="button" id="download">Download README.md</button>
+    </div>
     <p id="status" class="status" role="status"></p>
   </section>
 </main>
 
-<section class="guide">
-  <h2>Put it on your profile</h2>
-  <p>GitHub shows a README on your profile when it lives in a special repository named exactly after your username. It takes about a minute:</p>
-  <ol>
+<section class="wrap guide" id="guide">
+  <div class="guide-intro">
+    <h2>Put it on your profile</h2>
+    <p>GitHub shows a README on your profile when it lives in a special repository named exactly after your username. Setting it up takes about a minute.</p>
+    <p class="guide-note">Not showing? Check that the repository is public, named exactly like your username, and that the file is called <code>README.md</code> in the repository root.</p>
+  </div>
+  <ol class="guide-steps">
     <li>Fill the form above, then click <strong>Copy markdown</strong> (or <strong>Download README.md</strong>).</li>
     <li>On GitHub, click the <strong>+</strong> in the top-right corner and choose <strong>New repository</strong>.</li>
     <li>Name the repository exactly your GitHub username — for example <code id="guide-repo">janedoe/janedoe</code>. GitHub will tell you it is a special repository. Keep it <strong>Public</strong>.</li>
     <li>Tick <strong>Add a README file</strong>, then click <strong>Create repository</strong>.</li>
-    <li>Open <code>README.md</code> in the new repository and click the pencil icon to edit it. Select everything in the editor, delete it, and paste the markdown you copied. (If you downloaded the file instead, use <strong>Add file → Upload files</strong> and replace the existing <code>README.md</code>.)</li>
+    <li>Open <code>README.md</code> in the new repository and click the pencil icon to edit it. Select everything in the editor, delete it, and paste the markdown you copied. If you downloaded the file instead, use <strong>Add file → Upload files</strong> and replace the existing <code>README.md</code>.</li>
     <li>Click <strong>Commit changes</strong>. The default message is fine.</li>
-    <li>Open your profile page (<code>github.com/your-username</code>). The README now shows at the top.</li>
+    <li>Open your profile page (<code>github.com/your-username</code>). The README now shows at the top. To change it later, edit that file again — or regenerate here and paste over it.</li>
   </ol>
-  <p>Not showing? Check that the repository is public, named exactly like your username (same spelling, no extra words), and that the file is called <code>README.md</code> in the repository root. To update it later, just edit that file again — or come back here, regenerate, and paste over it.</p>
 </section>
 
 <footer>
-  <p>Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+  <div class="wrap footer-inner">
+    <p>Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+    <p><a href="https://github.com/tunnabri-ops/profile-readme-maker" target="_blank" rel="noopener">Source on GitHub</a> · MIT licensed</p>
+  </div>
 </footer>
 
 <script type="module" src="app.js"></script>
