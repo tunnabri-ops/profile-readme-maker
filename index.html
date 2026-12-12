@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile README Maker — GitHub profile generator</title>
+<meta name="description" content="Fill a short form and get a ready-to-paste GitHub profile README with skill badges, social links, stats cards and a typing banner.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Profile README Maker</h1>
+  <p>Fill the form, preview it live, then copy the markdown into a repo named after your GitHub username.</p>
+</header>
+
+<main>
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>About you</legend>
+      <label>Name <input name="name" placeholder="Jane Doe"></label>
+      <label>GitHub username <input name="username" placeholder="janedoe"></label>
+      <label>Tagline <input name="tagline" placeholder="Building for the web"></label>
+      <label>About <textarea name="about" rows="3" placeholder="A sentence or two about what you do."></textarea></label>
+      <label>Typing banner lines <span class="hint">one per line, optional</span>
+        <textarea name="typingText" rows="2" placeholder="Full-stack developer&#10;Open source lover"></textarea>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills</legend>
+      <div id="skills" class="skills"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Social links</legend>
+      <label>GitHub <input name="social-github" placeholder="username"></label>
+      <label>X <input name="social-x" placeholder="username"></label>
+      <label>LinkedIn <input name="social-linkedin" placeholder="username or full URL"></label>
+      <label>Dev.to <input name="social-devto" placeholder="username"></label>
+      <label>Website <input name="social-website" placeholder="example.com"></label>
+      <label>Email <input name="social-email" placeholder="you@example.com"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Stats cards</legend>
+      <label class="check"><input type="checkbox" name="showStats" checked> GitHub stats + top languages</label>
+      <label class="check"><input type="checkbox" name="showStreak" checked> Contribution streak</label>
+      <label class="check"><input type="checkbox" name="showVisitors"> Profile views counter</label>
+      <label>Card theme
+        <select name="theme" id="theme"></select>
+      </label>
+      <p class="hint">Stats cards need your GitHub username above. They are served by third-party services (github-readme-stats, streak stats, komarev).</p>
+    </fieldset>
+  </form>
+
+  <section class="output">
+    <div class="tabs">
+      <button type="button" id="tab-preview" class="active">Preview</button>
+      <button type="button" id="tab-markdown">Markdown</button>
+      <span class="spacer"></span>
+      <button type="button" id="copy">Copy markdown</button>
+      <button type="button" id="download">Download README.md</button>
+    </div>
+    <div id="preview" class="preview"></div>
+    <pre id="markdown" class="markdown" hidden></pre>
+    <p id="status" class="status" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
